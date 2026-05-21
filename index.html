@@ -1,0 +1,796 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Ayaaz Khan — ECE & Entrepreneur</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet" />
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #0d0d0f;
+    --surface: #141416;
+    --surface2: #1c1c20;
+    --border: rgba(255,255,255,0.07);
+    --accent: #c8f542;
+    --accent2: #42f5c8;
+    --text: #f0ede8;
+    --muted: #888884;
+    --font-head: 'Syne', sans-serif;
+    --font-body: 'DM Sans', sans-serif;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-body);
+    font-size: 16px;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.2rem 4rem;
+    background: rgba(13,13,15,0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-logo {
+    font-family: var(--font-head);
+    font-size: 1.1rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    color: var(--accent);
+    text-decoration: none;
+  }
+  .nav-links {
+    display: flex;
+    gap: 2.5rem;
+    list-style: none;
+  }
+  .nav-links a {
+    font-size: 0.85rem;
+    font-weight: 400;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--text); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 8rem 4rem 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-grid-bg {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(var(--border) 1px, transparent 1px),
+      linear-gradient(90deg, var(--border) 1px, transparent 1px);
+    background-size: 60px 60px;
+    mask-image: radial-gradient(ellipse 80% 80% at 50% 20%, black 30%, transparent 100%);
+  }
+  .hero-glow {
+    position: absolute;
+    width: 600px; height: 600px;
+    top: -100px; right: -100px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(200,245,66,0.07) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.78rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent);
+    background: rgba(200,245,66,0.08);
+    border: 1px solid rgba(200,245,66,0.2);
+    padding: 6px 14px;
+    border-radius: 100px;
+    margin-bottom: 2rem;
+    width: fit-content;
+  }
+  .hero-tag::before {
+    content: '';
+    display: block;
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--accent);
+    animation: blink 1.8s ease-in-out infinite;
+  }
+  @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.3} }
+
+  .hero-name {
+    font-family: var(--font-head);
+    font-size: clamp(3.5rem, 9vw, 7.5rem);
+    font-weight: 800;
+    line-height: 0.95;
+    letter-spacing: -0.03em;
+    margin-bottom: 1.5rem;
+  }
+  .hero-name .line2 { color: var(--accent); }
+
+  .hero-sub {
+    font-size: 1.15rem;
+    color: var(--muted);
+    max-width: 520px;
+    margin-bottom: 3rem;
+    font-weight: 300;
+    line-height: 1.8;
+  }
+  .hero-sub strong { color: var(--text); font-weight: 500; }
+
+  .hero-ctas {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 0.85rem 1.8rem;
+    border-radius: 8px;
+    font-family: var(--font-body);
+    font-size: 0.92rem;
+    font-weight: 500;
+    text-decoration: none;
+    transition: all 0.2s;
+    cursor: pointer;
+    border: none;
+  }
+  .btn-primary {
+    background: var(--accent);
+    color: #0d0d0f;
+  }
+  .btn-primary:hover { background: #d4f560; transform: translateY(-1px); }
+  .btn-ghost {
+    background: transparent;
+    color: var(--text);
+    border: 1px solid var(--border);
+  }
+  .btn-ghost:hover { border-color: rgba(255,255,255,0.2); background: var(--surface); }
+
+  .hero-scroll {
+    position: absolute;
+    bottom: 2.5rem; left: 4rem;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.78rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .scroll-line {
+    width: 40px;
+    height: 1px;
+    background: var(--muted);
+    position: relative;
+    overflow: hidden;
+  }
+  .scroll-line::after {
+    content: '';
+    position: absolute;
+    left: -100%; top: 0;
+    width: 100%; height: 100%;
+    background: var(--accent);
+    animation: slide 2s ease-in-out infinite;
+  }
+  @keyframes slide { 0%{left:-100%} 100%{left:100%} }
+
+  /* SECTIONS */
+  section {
+    padding: 6rem 4rem;
+    position: relative;
+  }
+
+  .section-label {
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 1rem;
+  }
+  .section-title {
+    font-family: var(--font-head);
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 700;
+    line-height: 1.1;
+    margin-bottom: 3rem;
+    letter-spacing: -0.02em;
+  }
+
+  /* ABOUT */
+  .about {
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+  .about-inner {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 5rem;
+    align-items: start;
+  }
+  .about-left {}
+  .about-text {
+    color: var(--muted);
+    font-size: 1.05rem;
+    line-height: 1.9;
+    margin-bottom: 1.5rem;
+  }
+  .about-text strong { color: var(--text); font-weight: 500; }
+  .about-stats {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+  }
+  .stat {
+    background: var(--surface2);
+    padding: 1.5rem;
+  }
+  .stat-num {
+    font-family: var(--font-head);
+    font-size: 2.2rem;
+    font-weight: 800;
+    color: var(--accent);
+    line-height: 1;
+    margin-bottom: 0.3rem;
+  }
+  .stat-label { font-size: 0.82rem; color: var(--muted); }
+
+  /* EXPERTISE */
+  .expertise-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    overflow: hidden;
+  }
+  .expertise-card {
+    background: var(--surface);
+    padding: 2rem;
+    transition: background 0.2s;
+  }
+  .expertise-card:hover { background: var(--surface2); }
+  .expertise-icon {
+    width: 44px; height: 44px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.3rem;
+    margin-bottom: 1.25rem;
+  }
+  .ic-green { background: rgba(200,245,66,0.1); }
+  .ic-teal { background: rgba(66,245,200,0.1); }
+  .ic-blue { background: rgba(66,145,245,0.1); }
+  .ic-orange { background: rgba(245,160,66,0.1); }
+
+  .expertise-title {
+    font-family: var(--font-head);
+    font-size: 1.05rem;
+    font-weight: 600;
+    margin-bottom: 0.6rem;
+  }
+  .expertise-desc {
+    font-size: 0.9rem;
+    color: var(--muted);
+    line-height: 1.7;
+  }
+  .expertise-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 1rem;
+  }
+  .tag {
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    padding: 4px 10px;
+    border-radius: 100px;
+    border: 1px solid var(--border);
+    color: var(--muted);
+  }
+
+  /* EDUCATION */
+  .edu-section { background: var(--surface); }
+  .edu-timeline {
+    position: relative;
+    padding-left: 2rem;
+  }
+  .edu-timeline::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 8px; bottom: 0;
+    width: 1px;
+    background: linear-gradient(to bottom, var(--accent), transparent);
+  }
+  .edu-item {
+    position: relative;
+    margin-bottom: 3rem;
+    padding-left: 1.5rem;
+  }
+  .edu-item::before {
+    content: '';
+    position: absolute;
+    left: -2rem;
+    top: 8px;
+    width: 10px; height: 10px;
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 12px rgba(200,245,66,0.4);
+  }
+  .edu-period {
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 0.4rem;
+  }
+  .edu-school {
+    font-family: var(--font-head);
+    font-size: 1.2rem;
+    font-weight: 700;
+    margin-bottom: 0.3rem;
+  }
+  .edu-degree {
+    font-size: 0.92rem;
+    color: var(--muted);
+  }
+
+  /* PROJECTS */
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 16px;
+  }
+  .project-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 2rem;
+    transition: all 0.25s;
+    position: relative;
+    overflow: hidden;
+  }
+  .project-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: var(--accent);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.3s;
+  }
+  .project-card:hover { border-color: rgba(200,245,66,0.2); transform: translateY(-3px); }
+  .project-card:hover::before { transform: scaleX(1); }
+  .project-num {
+    font-family: var(--font-head);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    color: var(--muted);
+    margin-bottom: 1.2rem;
+  }
+  .project-title {
+    font-family: var(--font-head);
+    font-size: 1.15rem;
+    font-weight: 700;
+    margin-bottom: 0.8rem;
+  }
+  .project-desc {
+    font-size: 0.9rem;
+    color: var(--muted);
+    line-height: 1.7;
+    margin-bottom: 1.5rem;
+  }
+  .project-footer {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.8rem;
+    color: var(--accent);
+    font-weight: 500;
+  }
+
+  /* CONTACT */
+  .contact-inner {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    align-items: start;
+  }
+  .contact-text {
+    font-size: 1.05rem;
+    color: var(--muted);
+    line-height: 1.9;
+    margin-bottom: 2rem;
+  }
+  .contact-links {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .contact-link {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 1rem 1.25rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    text-decoration: none;
+    color: var(--text);
+    font-size: 0.9rem;
+    transition: all 0.2s;
+  }
+  .contact-link:hover { border-color: rgba(200,245,66,0.3); background: var(--surface2); }
+  .contact-link-icon {
+    width: 36px; height: 36px;
+    border-radius: 8px;
+    background: rgba(200,245,66,0.08);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1rem;
+  }
+  .contact-label { color: var(--muted); font-size: 0.78rem; }
+  .contact-val { font-weight: 500; }
+  .contact-form-area {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .form-group { display: flex; flex-direction: column; gap: 6px; }
+  .form-label { font-size: 0.8rem; font-weight: 500; color: var(--muted); letter-spacing: 0.05em; }
+  .form-input {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    color: var(--text);
+    font-family: var(--font-body);
+    font-size: 0.92rem;
+    padding: 0.75rem 1rem;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  .form-input:focus { border-color: rgba(200,245,66,0.4); }
+  .form-input::placeholder { color: var(--muted); opacity: 0.5; }
+  textarea.form-input { min-height: 120px; resize: vertical; }
+
+  /* FOOTER */
+  footer {
+    padding: 2rem 4rem;
+    border-top: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 0.82rem;
+    color: var(--muted);
+  }
+  .footer-name {
+    font-family: var(--font-head);
+    font-weight: 700;
+    font-size: 0.95rem;
+    color: var(--text);
+  }
+
+  /* REVEAL ANIMATIONS */
+  .reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.65s ease, transform 0.65s ease;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  @media (max-width: 768px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { gap: 1.2rem; }
+    section { padding: 4rem 1.5rem; }
+    .hero { padding: 6rem 1.5rem 3rem; }
+    .about-inner, .contact-inner { grid-template-columns: 1fr; gap: 2.5rem; }
+    .hero-scroll { display: none; }
+    footer { padding: 1.5rem; flex-direction: column; gap: 0.5rem; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" href="#">AK</a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#expertise">Expertise</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-grid-bg"></div>
+  <div class="hero-glow"></div>
+  <div class="hero-tag">Available for opportunities · Hyderabad</div>
+  <h1 class="hero-name">
+    <span class="line1">Ayaaz</span><br>
+    <span class="line2">Khan</span>
+  </h1>
+  <p class="hero-sub">
+    <strong>ECE student & entrepreneur</strong> building smarter power systems and embedded solutions.
+    Passionate about circuits, innovation, and making technology work for the real world.
+  </p>
+  <div class="hero-ctas">
+    <a class="btn btn-primary" href="#contact">Get in touch →</a>
+    <a class="btn btn-ghost" href="#expertise">See my work</a>
+  </div>
+  <div class="hero-scroll">
+    <div class="scroll-line"></div>
+    Scroll to explore
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="about-inner">
+    <div class="about-left">
+      <p class="section-label">About me</p>
+      <h2 class="section-title">Design thinker.<br>Circuit builder.</h2>
+      <p class="about-text">
+        I'm <strong>Ayaaz Khan</strong>, an Electrical and Electronics engineering student at
+        Sreenidhi Institute of Science and Technology, graduating in 2026.
+      </p>
+      <p class="about-text">
+        My focus lies at the intersection of <strong>embedded systems, circuit design,</strong>
+        and <strong>power systems</strong> — always eager to push boundaries and build
+        intelligent, efficient solutions for tomorrow's challenges.
+      </p>
+      <p class="about-text">
+        Beyond the lab, I'm an entrepreneur at heart — bringing a <strong>design thinking mindset</strong>
+        to every project I take on.
+      </p>
+    </div>
+    <div class="about-stats reveal">
+      <div class="about-stats">
+        <div class="stat">
+          <div class="stat-num">2026</div>
+          <div class="stat-label">Expected graduation</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num">ECE</div>
+          <div class="stat-label">Core specialization</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num">3+</div>
+          <div class="stat-label">Years of hands-on EE work</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num">∞</div>
+          <div class="stat-label">Ideas in the pipeline</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERTISE -->
+<section id="expertise">
+  <p class="section-label">What I do</p>
+  <h2 class="section-title">Core expertise</h2>
+  <div class="expertise-grid reveal">
+    <div class="expertise-card">
+      <div class="expertise-icon ic-green">⚡</div>
+      <div class="expertise-title">Embedded Systems</div>
+      <div class="expertise-desc">Designing microcontroller-based systems and real-time control logic for hardware applications.</div>
+      <div class="expertise-tags">
+        <span class="tag">Microcontrollers</span>
+        <span class="tag">RTOS</span>
+        <span class="tag">Firmware</span>
+        <span class="tag">Sensors</span>
+      </div>
+    </div>
+    <div class="expertise-card">
+      <div class="expertise-icon ic-teal">🔌</div>
+      <div class="expertise-title">Circuit Design</div>
+      <div class="expertise-desc">Analog and digital circuit design — from schematics to PCB layout and functional prototyping.</div>
+      <div class="expertise-tags">
+        <span class="tag">PCB Layout</span>
+        <span class="tag">Analog</span>
+        <span class="tag">Digital Logic</span>
+        <span class="tag">Simulation</span>
+      </div>
+    </div>
+    <div class="expertise-card">
+      <div class="expertise-icon ic-blue">🔋</div>
+      <div class="expertise-title">Power Systems</div>
+      <div class="expertise-desc">Eager to innovate in smarter, more efficient power delivery and distribution for modern needs.</div>
+      <div class="expertise-tags">
+        <span class="tag">Power Electronics</span>
+        <span class="tag">Smart Grids</span>
+        <span class="tag">Energy Efficiency</span>
+      </div>
+    </div>
+    <div class="expertise-card">
+      <div class="expertise-icon ic-orange">💡</div>
+      <div class="expertise-title">Design Thinking</div>
+      <div class="expertise-desc">Approaching engineering challenges with an entrepreneurial, human-centered problem-solving lens.</div>
+      <div class="expertise-tags">
+        <span class="tag">Innovation</span>
+        <span class="tag">Prototyping</span>
+        <span class="tag">Strategy</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section class="edu-section" id="education">
+  <p class="section-label">Background</p>
+  <h2 class="section-title">Education</h2>
+  <div class="edu-timeline reveal">
+    <div class="edu-item">
+      <div class="edu-period">2022 — 2026</div>
+      <div class="edu-school">Sreenidhi Institute of Science and Technology</div>
+      <div class="edu-degree">B.Tech in Electrical, Electronics & Communications Engineering · Hyderabad</div>
+    </div>
+    <div class="edu-item">
+      <div class="edu-period">Completed March 2020</div>
+      <div class="edu-school">St. Ann's High School</div>
+      <div class="edu-degree">Secondary Education</div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <p class="section-label">Work</p>
+  <h2 class="section-title">Featured projects</h2>
+  <div class="projects-grid reveal">
+    <div class="project-card">
+      <div class="project-num">01 / PROJECT</div>
+      <div class="project-title">Smart Power Monitoring System</div>
+      <div class="project-desc">A real-time embedded solution for monitoring power consumption in residential systems, with automated alerts and data logging.</div>
+      <div class="expertise-tags">
+        <span class="tag">Arduino</span>
+        <span class="tag">IoT</span>
+        <span class="tag">Sensors</span>
+      </div>
+      <div class="project-footer" style="margin-top: 1.2rem;">⚡ Embedded · Power Systems</div>
+    </div>
+    <div class="project-card">
+      <div class="project-num">02 / PROJECT</div>
+      <div class="project-title">PCB Design for Motor Controller</div>
+      <div class="project-desc">Designed and fabricated a compact motor driver PCB with current sensing and thermal protection for robotics applications.</div>
+      <div class="expertise-tags">
+        <span class="tag">PCB</span>
+        <span class="tag">Motor Driver</span>
+        <span class="tag">KiCad</span>
+      </div>
+      <div class="project-footer" style="margin-top: 1.2rem;">🔌 Circuit Design</div>
+    </div>
+    <div class="project-card">
+      <div class="project-num">03 / PROJECT</div>
+      <div class="project-title">Entrepreneurial Venture</div>
+      <div class="project-desc">Exploring product development at the intersection of hardware and user experience — applying design thinking to build solutions people actually need.</div>
+      <div class="expertise-tags">
+        <span class="tag">Strategy</span>
+        <span class="tag">Prototyping</span>
+        <span class="tag">Innovation</span>
+      </div>
+      <div class="project-footer" style="margin-top: 1.2rem;">💡 Entrepreneurship</div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-inner">
+    <div>
+      <p class="section-label">Let's connect</p>
+      <h2 class="section-title">Get in touch</h2>
+      <p class="contact-text">
+        Whether it's an internship, collaboration, research opportunity or just a good conversation about circuits and ideas — I'm always open to a chat.
+      </p>
+      <div class="contact-links reveal">
+        <a class="contact-link" href="tel:+917095277064">
+          <div class="contact-link-icon">📞</div>
+          <div>
+            <div class="contact-label">Phone</div>
+            <div class="contact-val">+91 70952 77064</div>
+          </div>
+        </a>
+        <a class="contact-link" href="mailto:mdayaaz8@gmail.com">
+          <div class="contact-link-icon">✉️</div>
+          <div>
+            <div class="contact-label">Email</div>
+            <div class="contact-val">mdayaaz8@gmail.com</div>
+          </div>
+        </a>
+        <a class="contact-link" href="https://www.linkedin.com/in/mdayaaz" target="_blank">
+          <div class="contact-link-icon">🔗</div>
+          <div>
+            <div class="contact-label">LinkedIn</div>
+            <div class="contact-val">linkedin.com/in/mdayaaz</div>
+          </div>
+        </a>
+
+      </div>
+    </div>
+
+    <div class="contact-form-area reveal">
+      <div class="form-group">
+        <label class="form-label">Your name</label>
+        <input class="form-input" type="text" placeholder="e.g. Riya Sharma" />
+      </div>
+      <div class="form-group">
+        <label class="form-label">Email address</label>
+        <input class="form-input" type="email" placeholder="you@example.com" />
+      </div>
+      <div class="form-group">
+        <label class="form-label">Message</label>
+        <textarea class="form-input" placeholder="Tell me what you have in mind..."></textarea>
+      </div>
+      <button class="btn btn-primary" style="width: 100%; justify-content: center;" onclick="alert('Message sent! Ayaaz will get back to you soon.')">
+        Send message →
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-name">Ayaaz Khan</div>
+  <div>ECE Student · Entrepreneur · Hyderabad, India</div>
+  <div>© 2025</div>
+</footer>
+
+<script>
+  const els = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); }
+    });
+  }, { threshold: 0.12 });
+  els.forEach(el => io.observe(el));
+</script>
+</body>
+</html>
